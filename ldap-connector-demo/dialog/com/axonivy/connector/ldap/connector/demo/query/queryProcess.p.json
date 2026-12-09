@@ -78,7 +78,7 @@
             "            .provider(in.provider)",
             "            .url(in.url)",
             "            .userName(in.user)",
-            "            .password(in.Password)",
+            "            .password(in.password)",
             "            .referral(ivy.var.LdapConnector_Referral)",
             "            .connectionTimeout(ivy.var.LdapConnector_Connection_Timeout)",
             "            .toJndiConfig();",
