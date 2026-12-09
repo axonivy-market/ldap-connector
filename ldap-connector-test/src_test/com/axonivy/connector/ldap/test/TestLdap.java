@@ -45,7 +45,7 @@ import ch.ivyteam.ivy.environment.IvyTest;
 
 @IvyTest
 class TestLdap {
-  private static final DockerImageName LDAP_IMAGE = DockerImageName.parse("osixia/openldap:latest");
+  private static final DockerImageName LDAP_IMAGE = DockerImageName.parse("osixia/openldap:1.5.0");
   private static final String DOMAIN_COMPONENT = "dc=zugtstdomain,dc=wan";
   private static final String FALSE_VALUE = "false";
   private static final String TRUE_VALUE = "true";
