@@ -124,7 +124,9 @@ class TestLdap {
   }
 
   @BeforeEach
-  void setup() {
+  void setup(AppFixture appFixture) {
+    appFixture.var("LdapConnector.EscapeUserInput", FALSE_VALUE);
+    queryExecutor = new LdapQueryExecutor(config);
     searchcontrol = new SearchControls();
     searchcontrol.setSearchScope(SearchControls.SUBTREE_SCOPE);
 
