@@ -3,7 +3,7 @@
 # Please do not submit it as part of our bug bounty program
 services:
   ldap:
-    image: osixia/openldap:latest
+    image: osixia/openldap:1.5.0
     container_name: octopus_ldap
     environment:
       - LDAP_ORGANISATION=example

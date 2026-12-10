@@ -8,6 +8,7 @@ import javax.naming.directory.DirContext;
 import javax.naming.directory.InitialDirContext;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 
 public class JndiUtil {
 
@@ -29,7 +30,7 @@ public class JndiUtil {
       env.put(Context.SECURITY_PRINCIPAL, jndiConfig.getUserName());
       env.put(Context.SECURITY_CREDENTIALS, jndiConfig.getPassword());
     }
-    if (StringUtils.startsWithIgnoreCase(jndiConfig.getUrl(), "ldaps")) {
+    if (Strings.CI.startsWith(jndiConfig.getUrl(), "ldaps")) {
       env.put(Context.SECURITY_PROTOCOL, "ssl");
     }
     env.put(Context.REFERRAL, jndiConfig.getReferral());
