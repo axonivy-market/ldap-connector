@@ -12,13 +12,19 @@ Axon Ivy's **Active Directory** connector helps you accelerate process automatio
 
 ## Demo
 ### Query Demo
-![Active Directory Connector Demo 1](images/screen1.png "Active Directory Connector Demo 1")
-![Active Directory Connector Demo 2](images/screen2.png "Active Directory Connector Demo 2")
-![Active Directory Connector Demo 3](images/screen3.png "Active Directory Connector Demo 3")
+![LDAP Query Demo: root object, object scope, and filter](images/queryDemo.png "LDAP Query Demo")
+
+The query demo connects to the LDAP server using the Jndi Server Configuration (provider, URL, user, and password). Enter a **Root Object** (the distinguished name to search from), choose a **Scope**, and enter a **Filter**. This example searches `cn=Dino,ou=Users,dc=zugtstdomain,dc=wan` with **Object Scope** and filter `(objectClass=*)`. The result table lists each returned attribute and its value.
+
+### Attribute Filter
+![LDAP Attribute Filter tab with selected attributes sn and objectClass](images/defineAttributeForFilter.png "Attribute Filter")
+
+Use the **Attribute Filter** tab to choose which attributes appear in the result. Add attribute names such as `sn` or `objectClass`, then run the query. If the list is empty, all attributes are returned. In this example, only `objectClass` and `sn` are shown.
 
 ### Modify Demo
-![Active Directory Connector Demo 4](images/screen4.png "Active Directory Connector Demo 4")
-![Active Directory Connector Demo 5](images/screen5.png "Active Directory Connector Demo 5")
+![LDAP Modify Demo: distinguished name, attribute name and value, and result](images/modifyDemo.png "LDAP Modify Demo")
+
+Enter the **Distinguished Name** of an existing entry, then click **Show Object** to load its attributes. Enter an attribute name and value, and choose **Add Attribute**, **Replace Attribute**, or **Remove Attribute**. This example adds `description` with the value `object description` to `cn=Dino,ou=Users,dc=zugtstdomain,dc=wan`. The result table then shows the updated attributes.
 
 ## Security and Safe Usage
 
@@ -29,20 +35,24 @@ This is a library component — it executes whatever LDAP filter your code build
 **Impact:** Attackers could enumerate the directory, bypass authentication logic, or disclose sensitive attributes.
 
 ### How to Stay Safe
-1. **Always escape user input** before putting it in a filter using `LdapFilterUtil.escapeLdapFilterValue()` by set the variable `escapeUserInput` to `true` in the connector configuration. This prevents special characters from being interpreted as part of the LDAP query syntax.
+1. **Escape each user-supplied value** before putting it into a filter, using `LdapFilterUtil.escapeLdapFilterValue()`. Example: `"(uid=" + LdapFilterUtil.escapeLdapFilterValue(userInput) + ")"`. This prevents special characters from being interpreted as part of the LDAP query syntax.
+   The `LdapConnector.EscapeUserInput` variable is a different setting. When it is `true`, the connector escapes the **entire filter string**, including the parentheses. Keep it `false` if your filter is already built correctly, and do not use it as a substitute for escaping values in code.
 2. **Use allowlists** for known identifiers (e.g., validate username format).
 3. **Use minimal permissions** for the LDAP service account.
 
 ## Setup
 
 ### Setting Up an Active Directory Instance
-- If an existing Active Directory instance is unavailable, you can quickly set up a new instance using a Docker container. A sample Docker Compose file is provided at the following path: `ldap-connector-demo/docker/docker-compose.yaml`. This setup is intended for demonstration and testing purposes. To start the container, provide the admin password config in `ldap-connector-demo/docker/docker-compose.yaml` and execute the command:
+- If an existing Active Directory instance is unavailable, you can start a test OpenLDAP server with Docker. The sample Compose file is at `ldap-connector-demo/docker/docker-compose.yaml`. It pins `osixia/openldap:1.5.0` and uses a fixed demo admin password (`admin`). It is for demonstration and testing only. If port 389 is already in use (for example, by another LDAP server), change the host port mapping before starting it. To start the container, run:
 
 ```
-docker-compose up -d
+cd ldap-connector-demo/docker
+docker compose up -d
 ```
 
-- If docker is not available in your local machine, an online LDAP test server can be utilize as a read-only instance
+The sample LDAP server uses the base DN `dc=zugtstdomain,dc=wan` and the admin DN `cn=admin,dc=zugtstdomain,dc=wan`. The demo dialogs take the URL, bind user, and password as input. Use `ldap://localhost:389` for the local server.
+
+- If docker is not available in your local machine, an online LDAP test server can be used as a read-only instance
 [Forumsys Online LDAP Test Server](https://www.forumsys.com/2022/05/10/online-ldap-test-server/)
 
 **Update Active Directory connection variable**
