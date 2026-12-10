@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.axonivy.connector.ldap</groupId>
   <artifactId>ldap-connector-product</artifactId>
-  <version>14.0.0</version>
+  <version>14.0.1-SNAPSHOT</version>
   <packaging>pom</packaging>
   <properties>
     <variables.yaml.file>../ldap-connector/config/variables.yaml</variables.yaml.file>
