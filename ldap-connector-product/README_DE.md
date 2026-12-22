@@ -39,7 +39,7 @@ Dieser Konnektor ist eine Bibliothek: Er führt jeden LDAP-Filter aus, den dein 
 2. **Verwende Allowlists** für bekannte Kennungen (z. B. Validierung des Benutzernamenformats).
 3. **Verwende minimale Berechtigungen** für das LDAP-Dienstkonto.
 
-## Einrichtung
+## Setup
 
 ### Active-Directory-Instanz einrichten
 - Wenn keine bestehende Active-Directory-Instanz verfügbar ist, kannst du mit Docker schnell einen Test-OpenLDAP-Server starten. Die Beispiel-Compose-Datei liegt unter `ldap-connector-demo/docker/docker-compose.yaml`. Sie verwendet `osixia/openldap:1.5.0` und ein festes Demo-Admin-Passwort (`admin`). Sie dient nur zu Demonstrations- und Testzwecken. Ist Port 389 bereits belegt (z. B. durch einen anderen LDAP-Server), ändere vor dem Start die Port-Zuordnung des Hosts. Um den Container zu starten, führe aus:
